@@ -1,1 +1,1 @@
-Welcome to the BasicKnowledge wiki!
+学习笔记总结，只供参考
