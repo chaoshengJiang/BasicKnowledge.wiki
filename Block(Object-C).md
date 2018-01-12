@@ -36,8 +36,20 @@ multiplyTwoValues = ^(double value1, double value2) {<br/>
 &emsp;return value1 + value2;<br/>
 };<br/>
 //调用<br/>
-double value = multiplyTwoValue(1, 2);<br/>
-你好吗    wo ai 
+double value = multiplyTwoValue(1, 2);  
+
+### Block调用局部变量  
+除了包含可执行代码，block还能具有调用其以外的值的能力，如果在一个方法内声明了一个块，该块可以获取方法内任何变量，也就是说可以获取局部变量。  
+1.可以捕获局部变量的值；但是不能修改局部变量的值。  
+2.在定义的时候具有了值。  
+> int value = 10;  
+void(^myBlock)(void) = ^(void){  
+&emsp;&emsp;NSLog（@”value:%d", value);    
+}  
+value = 11;  
+myBlock();  
+>打印结果：value:10;  
+
 
 
 
