@@ -144,7 +144,7 @@ _**解决方案:最好的方法是捕获一个弱引用的self。**_
 
 如果在块内多次使用到weakSelf,第一次调用weakSelf时weakSelf存在，但后面再次调用weakSelf时，weakSelf可能已被释放，这时就需要把weakSelf转换为强引用类型，不再需要时需要手动释放vc。如下所示:  
 >ViewController *__weak weakSelf = self;  
-ViewController vc = wealSelf;  
+ViewController *vc = wealSelf;  
 if(vc) {  
 &emsp;[self.propertyAnimator addCompletion:^(UIViewAnimationPosition finalPosition){    
 &emsp;&emsp;...  
@@ -152,7 +152,28 @@ if(vc) {
 }  
 vc = nil;  
 
-在上面的代码中，需要先将weakSelf转换为强引用的vc，判断vc是否存在。不能先判断weakSelf是否存在，后转换为vc，因为可能判断时weakSelf存在，转换时已被释放。  
+在上面的代码中，需要先将weakSelf转换为强引用的vc，判断vc是否存在。不能先判断weakSelf是否存在，后转换为vc，因为可能判断时weakSelf存在，转换时已被释放。 
+
+### block的分类  
+1. NSGlobalBlock:类似函数，位于text段。  
+>int(^block1)(int, int) = ^ int (int a, int b) {  
+&emsp;&emsp;return a + b;  
+};  
+NSLog(@"%@", block1);  
+打印结果:<__NSGlobalBlock__: 0x10e6b0090>; 使用全局变量或者静态变量也为NSGlobalBlock。
+
+2. NSMallocBlock:位于堆内存。  
+>int base = 100;  
+int(^block2)(int, int) = ^ int (int a, int b) {  
+&emsp;&emsp;return base + a + b;  
+};  
+NSLog(@"%@", block2);  
+打印结果:<__NSMallocBlock__: 0x61000005a9a0>;使用类变量也为NSMallocBlock。  
+
+为什么block1类型是NSGlobalBlock，而block2类型是NSMalloc?  
+它们的区别在于，block1没有使用block以外的任何外部变量，block不需要建立局部变量值的快照，这使它与函数没有任何区别。  
+
+***
 
 基础知识:  
 1.ARC和MRC都是基于引用计数的内存管理，其本质是一样的，只不过ARC在编译期自动化的做了内存引用计数的管理，使得系统可以在适当的时候保留内存，适当的时候释放内存。  
