@@ -13,7 +13,21 @@
 在全局变量前，加上关键字static，该变量就被定义成为一个静态全局变量。  
 >* 静态全局变量在声明它的整个文件都是可见的，而在文件之外是不可见的  
 >* 静态变量都在全局数据区分配内存  
->* 静态变量和局部变量的地址不在同一个区域。
+>* 静态变量和局部变量的地址不在同一个区域。  
+***  
+如果只是用在某个类中，在.m文件的顶部用static const声明。  
+>static NSString *const Value = @"Value";  
+
+如果其他类也可以访问，属于公共的，则用extern修饰。  
+>//.h  
+extern NSString *const Value;  
+//.m  
+NSString *const Value = @"Value";  
+
+***
+
+
+
 
 
 
